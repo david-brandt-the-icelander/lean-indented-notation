@@ -83,12 +83,15 @@ The legacy runner releases every `v*` tag; here a tag is the result of a release
 ## Config keys
 
 Names only; the values are in **zeecrets**, bundle `lean-indented-notation` of tenant `t-icelander`, layer `release`
-(with `shared`), never here. `zeecrets/manifest.json` maps the pipeline's `release` environment to that layer and
-`zeecrets/schema.json` lists the names and which are required (`GITHUB_RELEASE_TOKEN`, and at least one registry token); the
+(with `shared`), never here. `zeecrets/manifest.json` maps the pipeline's `release` environment to that layer, and the base pipeline (`""`, which
+builds `main` and never deploys) to an empty layer `main`, because zazzle fails a run whose environment the manifest does not map;
+`zeecrets/schema.json` lists the names and formats, and `schema.release.json` what the release requires (`GITHUB_RELEASE_TOKEN`,
+and at least one registry token); the
 `release` step names the folder, so zizd's `config` step opens and validates the bundle with the tenant key before the step
 starts and hands the values over as environment variables. In the pipeline each name becomes a reference,
 `NAME=zeecrets:<address>#NAME` (zeecrets' `docs/design.md`, "The reference form"); until the owner swaps them in, the builder
-still reads the plain names from the orchestrator's config files (`deploy_keys`). No configuration value is needed: the
+still reads the plain names from the orchestrator's config files (`deploy_keys`). There is no zeeconfig manifest, so the
+builder's `$ZAZZLE_INPUT/zeeconfig/vars.json` does not concern this pipeline. No configuration value is needed: the
 registry and GitHub addresses are part of the step's code, so there is no zeeconfig bucket.
 
 | Key | Step | File and section | What it is |

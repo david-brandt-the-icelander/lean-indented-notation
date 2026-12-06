@@ -23,11 +23,7 @@
       "description": "PyPI: publish lean-indented-notation."
     }
   },
-  "required": ["GITHUB_RELEASE_TOKEN"],
-  "anyOf": [
-    { "required": ["CARGO_REGISTRY_TOKEN"] },
-    { "required": ["NPM_TOKEN"] },
-    { "required": ["PYPI_TOKEN"] }
-  ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "required": [],
+  "description": "Every layer: names and formats only. What the release needs is in schema.release.json; the base pipeline (\"\" -> the empty layer main) needs nothing."
 }
