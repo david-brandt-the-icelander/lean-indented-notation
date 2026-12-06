@@ -35,7 +35,7 @@ bytes on any builder.
   "steps": [
     { "name": "check", "path": ".zazzle/zizd/check" },
     { "name": "package", "path": ".zazzle/zizd/package" },
-    { "name": "release", "path": ".zazzle/zizd/release", "deploys": true }
+    { "name": "release", "path": ".zazzle/zizd/release", "deploys": true, "zeecrets": ".zazzle/zizd/zeecrets" }
   ],
   "environments": {
     "release": {
@@ -82,14 +82,21 @@ The legacy runner releases every `v*` tag; here a tag is the result of a release
 
 ## Config keys
 
-Names only; the values go in the orchestrator's config files (later zeecrets), never here.
+Names only; the values are in **zeecrets**, bundle `lean-indented-notation` of tenant `t-icelander`, layer `release`
+(with `shared`), never here. `zeecrets/manifest.json` maps the pipeline's `release` environment to that layer and
+`zeecrets/schema.json` lists the names and which are required (`GITHUB_RELEASE_TOKEN`, and at least one registry token); the
+`release` step names the folder, so zizd's `config` step opens and validates the bundle with the tenant key before the step
+starts and hands the values over as environment variables. In the pipeline each name becomes a reference,
+`NAME=zeecrets:<address>#NAME` (zeecrets' `docs/design.md`, "The reference form"); until the owner swaps them in, the builder
+still reads the plain names from the orchestrator's config files (`deploy_keys`). No configuration value is needed: the
+registry and GitHub addresses are part of the step's code, so there is no zeeconfig bucket.
 
 | Key | Step | File and section | What it is |
 |---|---|---|---|
-| `GITHUB_RELEASE_TOKEN` | `release` | `config/david-brandt-the-icelander/lean-indented-notation/default@release.json`, `deploy_keys` | a fine-grained token for this repository with *Contents: read and write* (creates the tag and the GitHub release) |
-| `CARGO_REGISTRY_TOKEN` | `release` | same file, `deploy_keys` | crates.io: publish `lin-notation` and `lin-cli` |
-| `NPM_TOKEN` | `release` | same file, `deploy_keys` | npm: publish `lean-indented-notation` |
-| `PYPI_TOKEN` | `release` | same file, `deploy_keys` | PyPI: publish `lean-indented-notation` |
+| `GITHUB_RELEASE_TOKEN` | `release` | zeecrets `lean-indented-notation`, layer `release` (legacy: the orchestrator's `default@release.json`, `deploy_keys`) | a fine-grained token for this repository with *Contents: read and write* (creates the tag and the GitHub release) |
+| `CARGO_REGISTRY_TOKEN` | `release` | same bundle and layer | crates.io: publish `lin-notation` and `lin-cli` |
+| `NPM_TOKEN` | `release` | same bundle and layer | npm: publish `lean-indented-notation` |
+| `PYPI_TOKEN` | `release` | same bundle and layer | PyPI: publish `lean-indented-notation` |
 
 All four are deploy-only, named only by the `release` environment's `config`, so the base pipeline and every build step
 get none. Marking one optional (`"PYPI_TOKEN?"`) makes the release skip that registry, with a note, as the legacy runner

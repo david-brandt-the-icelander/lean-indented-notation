@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "GITHUB_RELEASE_TOKEN": {
+      "type": "string",
+      "minLength": 20,
+      "description": "A fine-grained GitHub token for this repository with Contents: read and write (creates the tag and the GitHub release)."
+    },
+    "CARGO_REGISTRY_TOKEN": {
+      "type": "string",
+      "minLength": 20,
+      "description": "crates.io: publish lin-notation and lin-cli."
+    },
+    "NPM_TOKEN": {
+      "type": "string",
+      "minLength": 20,
+      "description": "npm: publish lean-indented-notation."
+    },
+    "PYPI_TOKEN": {
+      "type": "string",
+      "minLength": 20,
+      "description": "PyPI: publish lean-indented-notation."
+    }
+  },
+  "required": ["GITHUB_RELEASE_TOKEN"],
+  "anyOf": [
+    { "required": ["CARGO_REGISTRY_TOKEN"] },
+    { "required": ["NPM_TOKEN"] },
+    { "required": ["PYPI_TOKEN"] }
+  ],
+  "additionalProperties": false
+}
