@@ -1,0 +1,8 @@
+{
+  "bundle": "lean-indented-notation",
+  "tenant": "t-icelander",
+  "environments": {
+    "": "main",
+    "release": "release"
+  }
+}

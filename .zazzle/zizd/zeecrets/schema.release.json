@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The release environment: the tag needs GITHUB_RELEASE_TOKEN, and at least one registry token.",
+  "required": [
+    "GITHUB_RELEASE_TOKEN"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "CARGO_REGISTRY_TOKEN"
+      ]
+    },
+    {
+      "required": [
+        "NPM_TOKEN"
+      ]
+    },
+    {
+      "required": [
+        "PYPI_TOKEN"
+      ]
+    }
+  ]
+}
